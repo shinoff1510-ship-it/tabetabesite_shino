@@ -7,7 +7,12 @@
 
     <!-- リセットcss -->
      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css@3.0.2/destyle.css">
-     <link rel="stylesheet" href="css/style.css">
+     <link rel="stylesheet" href="./css/reset.css">
+     <link rel="stylesheet" href="./css/style.css">
+     <link rel="stylesheet" href="./css/chara.css">
+     <link rel="stylesheet" href="./css/animation.css">
+     <link rel="stylesheet" href="./css/responsive.css">
+
 
      <!-- googleフォント -->
       <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,26 +20,65 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p&display=swap" rel="stylesheet">
 
     </head>
-<body>
+<body class="comp_body">
 
-<section class="site">
+<section class="comp_site">
 
 
 <div class="header_con">
 
     <header class="back_color1 ">
-    <img class="header_logo" src="./images/ze_logo01.png" width="100%">
+    <img class="header_logo" src="./images/ze_logo01.png" width="100%"  onselectstart="return false;" onmousedown="return false;" oncontextmenu="return false;">
 </header>
 </div>
 
 <main>
 
+<div class="comp_midashi"><img src="./images/comp/comp_midashi.png" width="100%"  onselectstart="return false;" onmousedown="return false;" oncontextmenu="return false;"></div>
 
+<div class="comp_01"><img src="./images/comp/comp_01.jpg" width="100%" onselectstart="return false;" onmousedown="return false;" oncontextmenu="return false;"></div>
 
-<h1>🎉 ゲージMAX！</h1>
-<p>キャラはとても満足しています！</p>
+<p class="comp_p">
+    いっぱい遊んでくれたお礼に<br>
+    ネップリ番号をプレゼント！<br>
+    QRコードを読み込んで<br>
+    <span>ARサイト</span>にアクセスしてね！<br>
+    カメラをかざすと、イラストが<span>動き出す</span>よ！
+</p>
 
-<button onclick="resetGame()">最初から</button>
+<div class="comp_02"><img src="./images/comp/comp_02.jpg" width="100%"  onselectstart="return false;" onmousedown="return false;" oncontextmenu="return false;"></div>
+
+<p class="comp_p">
+    ぜひ印刷して、ARサイトも楽しんでみてね！
+</p>
+
+<section class="comp_print">
+
+    <div class="print_number">
+        <p>
+        ユーザー番号<br>
+        <span>5XE5RJBGRH</span>
+        </p>
+    </div>
+
+<p class="comp_p">
+    印刷用QRコード<br>
+    ※スクショしておくと印刷がスムーズだよ！
+</p>
+
+<div class="print_qr"><img src="./images/comp/print_QR.jpg" width="100%"></div>
+
+<p class="comp_p">印刷期限</p>
+<p class="print_kigen">2026/12/22(日)</p>
+
+<a class="print_link" href="https://networkprint.ne.jp/info/howto/qrcode_login.html?nb=true" target="_blank">
+    <p class="comp_p">※ご利用方法はこちら</p>
+</a>
+</section>
+<button id="resetgame" onclick="resetGame()">最初に戻る</button>
+
+<!-- トップボタン -->
+<a id="scrollToBottom" class="pagebtn" href="#resetgame"><div class="pagebtn_arrow"></div></a>
 
 </main>
 
