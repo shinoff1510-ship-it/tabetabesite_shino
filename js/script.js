@@ -77,10 +77,6 @@ function renderGauge() {
 
 }
 
-/* =================================
-   MAX時の表示切り替え
-================================= */
-
 function showCompleteButton() {
 
   const foodArea = document.getElementById("foodSlideArea");
@@ -92,23 +88,22 @@ function showCompleteButton() {
 
   if (gauge >= 10) {
 
-    // 食べ物スライドを非表示
     foodArea.style.display = "none";
-
-    // 完了ボタンを表示
     btn.style.display = "block";
+
+    // MAX専用キャラクター・セリフを表示
+    showMaxCharacter();
 
   } else {
 
-    // 食べ物スライドを表示
     foodArea.style.display = "";
-
-    // 完了ボタンを非表示
     btn.style.display = "none";
 
   }
-
 }
+
+renderGauge();
+showCompleteButton();
 
 /* =================================
    食べ物選択
@@ -218,7 +213,8 @@ if (result && resultImage) {
 
 }
 
-
+renderGauge();
+showCompleteButton();
 
 /* =================================
    YouTube API 読み込み
@@ -535,3 +531,43 @@ if (document.readyState === "loading") {
   initSplide();
 
 }
+
+// showCompleteButton.html
+/* =========================
+   下部ボタンへスクロール
+========================= */
+
+const scrollBtn = document.getElementById("scrollToBottom");
+const bottomBtn = document.getElementById("resetgame");
+
+if (scrollBtn && bottomBtn) {
+
+  // ボタンを押したら下部へ移動
+  scrollBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    bottomBtn.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+
+  // 下部ボタンが画面内に入ったら非表示
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        scrollBtn.classList.add("is-hidden");
+      } else {
+        scrollBtn.classList.remove("is-hidden");
+      }
+
+    });
+  }, {
+    threshold: 0.1
+  });
+
+  observer.observe(bottomBtn);
+}
+
+// 画像保存禁止
