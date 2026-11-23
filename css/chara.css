@@ -12,10 +12,10 @@
   padding: 15px;
 
   width: 260px;       /* 固定幅 */
-  height: 80px;      /* 固定高さ */
-  z-index: 5;
-  left: 50px;
-  bottom: -40px;
+  height: 70px;      /* 固定高さ */
+  z-index: 2;
+  left: 60px;
+  bottom: -20px;
 
   box-sizing: border-box;
   font-size: 18px;
@@ -199,6 +199,11 @@
   display: block;
 }
 
+/* MAX専用 */
+.character.is-chara_max .chara_max {
+  display: block;
+}
+
 /* 右腕（arm_01 を使う状態） */
 .character.is-chara_01 .arm_r,
 .character.is-chara_03 .arm_r,
@@ -233,7 +238,7 @@
   width: 330px;
   max-width: 80%;
   margin: 0 auto;
-  margin-top: -60px;
+  margin-top: -50px;
   border-radius: 8px;
   /* filter:
     drop-shadow(5px 0 0 white)

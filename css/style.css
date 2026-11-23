@@ -1,3 +1,13 @@
+
+html {
+  scroll-behavior: smooth
+}
+
+/* 「動きを減らす」設定の人には、すぐ移動する */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
     height: 100dvh;
     overflow: hidden;
@@ -191,7 +201,10 @@ header {
 
 .gage_bg img {
   display: block;
-  width: 100%;
+  width: 100dvw;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   height: auto;
 }
 
@@ -204,9 +217,9 @@ header {
   border-radius: 15px;
   z-index: 2;
 
-  width: 75%;
-  margin: 2.7% 0 0 0;
-  left: 20%;
+  width: 80%;
+  margin: 2.7% auto 0;
+  left: 6%;
 }
 
 /* ===== ゲージ1個 ===== */
@@ -572,7 +585,7 @@ iframe {
   animation: settle 0.4s ease;
 }
 
-/* result */
+/* result.html */
 
 .result_img {
   display: block;
@@ -650,43 +663,39 @@ position: absolute;
   right: 0;
   left: 0;
   top: 0;
-  margin: 25% 0 0 0;
+  margin: 18% 0 0 0;
   text-align: center;
 }
 
 #completeButton a {
   position: relative;
-  align-items: center;
-  padding: 15px 40px;
+  display: inline-block ;
+  padding: 10px 50px ;
+  background-color: #e38349;
+  border-radius: 10px ;
+  border: 7px solid #ffffff;
   margin: 0 auto;
-  color: #fff;
-  border: 3px solid #e38349;
-  background-color: #ffffff;
-  text-decoration: none;
-  border-radius: 30px;
   font-weight: bold;
   transition: all .3s ease ;
   cursor: pointer;
 }
 
 #completeButton a:hover {
-  background-color: #e38349;
-  color: #ffffff;
-}
-
-#completeButton a:hover p {
-  color: #ffffff;
+  background-color: #ffffff;
+    border: 7px solid #e38349;
 }
 
 #completeButton a .comp_img {
-  position: absolute;
   display: block;
   width: 100px ;
-  height: fit-content;
-  top: 0;bottom: 0;
-  margin: auto 0;  
-  left: -20px ;
-  animation: poyopoyo 2s ease-out infinite;
+  margin: 0 auto ;
+  border-radius: 5px;
+}
+
+#completeButton a .comp_img img {
+  display: block;
+  width: 100%;
+  animation: poyopoyo 1.5s ease-out infinite;
   opacity: 1;
 }
 
@@ -695,46 +704,196 @@ position: absolute;
     transform: scale(1.0);
   }
   50%, 70% {
-    transform: scale(0.95);
+    transform: scale(0.9);
   }
 }
 
-#completeButton a p {
-  color: #e38349;
-  display: inline-block;
-  font-size: 20px ;
-  padding: 5px 0px 5px 50px;
+/* complete.html */
+
+.comp_body {
+  height: auto;
+  overflow-y: visible;
 }
 
-#completeButton a::before, #completeButton a::after {
-  content: "";
+.comp_site {
+    background-image: url(../images/body_base_01_b.png);
+    background-size: 40px;
+
+    width: 100%;
+    max-width: 500px;
+    padding: 0 0 60px 0;
+
+    margin: 0 auto;
+    position: relative;
+}
+
+.comp_site main {
   display: block;
-  position: absolute;
-  top: 50%;
-  right: 20px;
-  transform-origin: 100% 50%;
-  height: 2px;
-  width: 16px;
+  margin: 0 auto;
+}
+
+/* ページ内 */
+
+.comp_midashi {
+  display: block;
+  width: 75%;
+  margin: 20px auto;
+}
+
+.comp_01 {
+  display: block;
+  width: 70%;
+  margin: 0 auto;
+}
+
+.comp_01 img {
+  border-radius: 5px ;
+}
+
+.comp_p {
+  text-align: center;
+  margin: 10px auto;
+  color: #502a06;
+  line-height: 1.45em;
+  font-weight: bold;
+  font-size: 15px;
+  
+  filter:
+  drop-shadow(2px 0 0 white)
+  drop-shadow(-2px 0 0 white)
+  drop-shadow(0 2px 0 white)
+  drop-shadow(0 -2px 0 white);
+}
+
+.comp_p span {
+  color: #f36d19;
+  font-size: 18px;
+  padding: 0 4px;
+}
+
+.comp_02 {
+  display: block;
+  width: 70%;
+  margin: 0 auto;
+}
+
+.comp_02 img {
+  border-radius: 5px ;
+}
+
+.print_number {
+  background-color: #ffedd9;
+  border: 3px solid #e38349;
+  padding: 10px ;
+  width: 70%;
+  margin: 20px auto 10px auto;
+  text-align: center;  
+}
+
+.print_number p {
+  font-size: 14px;
+  color: #502A06;
+  line-height: 1.7em;
+}
+
+.print_number p span {
+  font-size: 25px;
+}
+
+.print_qr {
+  display: block;
+  width: 60%;
+  margin: 0 auto 20px auto;
+}
+
+.print_kigen {
+  text-align: center;
+  margin: -5px auto 0 auto ;
+  color: #e50b0b;
+  font-weight: bold;
+  font-size: 25px;
+  
+  filter:
+  drop-shadow(2px 0 0 white)
+  drop-shadow(-2px 0 0 white)
+  drop-shadow(0 2px 0 white)
+  drop-shadow(0 -2px 0 white);  
+}
+
+.print_link {
+  display: block;
+  margin: 30px auto;
+  text-decoration: underline ;
+  text-underline-position: under;
+  transition: all .3s ease ;
+}
+
+.print_link p {
+  transition: all .3s ease ;
+}
+
+.print_link:hover p,
+.print_link:hover {
+  color: #f08420;
+}
+
+#resetgame {
+  display: block;
+  margin: 0 auto;
+  font-weight: bold;
+
+  font-size: 20px;
+  background-color: #ffffff;
+  color: #e38349;
+  border: 3px solid #e38349;
+  padding: 8px 20px ;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all .3s ease ;
+}
+
+#resetgame:hover {
   background-color: #e38349;
-  border-radius: 2px;
-  will-change: transform;
-  transition: .3s ease ;
+  border: 3px solid #ffffff;
+  color: #ffffff;
 }
 
-#completeButton a::before {
-  transform: translateY(-50%) rotate(30deg);
+/* トップボタン? */
+
+.pagebtn {
+    height: 50px;
+    width: 50px;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #fff;
+    border: solid 3px #e38349;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    transition: all .3s ease;
+
+    opacity: 1;
+    visibility: visible;
 }
 
-#completeButton a::after {
-  transform: translateY(-50%) rotate(-30deg);
+/* 非表示 */
+.pagebtn.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-#completeButton a:hover::before {
-  background-color: #ffffff;
-  transform: translate(5px, -50%) rotate(30deg);
+.pagebtn_arrow {
+    height: 10px;
+    width: 10px;
+    border-top: 3px solid #e38349;
+    border-right: 3px solid #e38349;
+    transform: translateY(0%) rotate(135deg);
 }
 
-#completeButton a:hover::after {
-  background-color: #ffffff;
-  transform: translate(5px, -50%) rotate(-30deg);
+.pagebtn:hover {
+  scale: calc(1.1);
 }
