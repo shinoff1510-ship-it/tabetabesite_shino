@@ -24,6 +24,52 @@
 <body>
 
 <section class="site">
+<!-- 初回ポップアップ -->
+<div class="popup01_wrapper">
+    <div class="popup01">
+        <div class="popup01_concent">
+          
+<section id="tyu_slide" class="splide" aria-label="Splideの基本的なHTML">
+  <div class="splide__track">
+    <ul class="splide__list">
+      <li class="splide__slide">
+        <img class="tyu_img" src="./images/tyu/tyu_01.jpg" width="100%">
+        <h1>①キャラクターをタップ！</h1>
+        <p>お腹を空かせているみたい...<br>タップするとたくさん喋るよ！</p>
+      </li>
+
+      <li class="splide__slide">
+        <img class="tyu_img" src="./images/tyu/tyu_02.jpg" width="100%">
+        <h1>②食べさせたいメニューを決めよう！</h1>
+        <p>横にスワイプしてメニューを選んでね！<br>音ありの動画が流れるよ！</p>
+      </li>
+
+      <li class="splide__slide">
+        <img class="tyu_img" src="./images/tyu/tyu_03.jpg" width="100%">
+        <h1>③いっぱい食べると...？</h1>
+        <p>食べものをあげるとゲージが増えていく！<br>満腹になると満足するよ！</p>
+      </li>
+
+      <li class="splide__slide">
+        <img class="tyu_img" src="./images/tyu/tyu_04.jpg" width="100%">
+        <h1>④満腹後はお礼にプレゼント！</h1>
+        <p>ネップリをプレゼントするよ！<br>ARサイトもついてるから是非遊んでね！</p>
+      <div class="tyu_btn">START</div>
+      </li>
+      
+    </ul>
+  </div>
+  <!-- 矢印を追加 -->
+  <div class="splide__arrows">
+    <button class="splide__arrow splide__arrow--prev tyu_button prev"></button>
+    <button class="splide__arrow splide__arrow--next tyu_button next"></button>
+  </div>
+</section>
+            <span class="popup01_close"></span>
+<p><img src="bnr.jpg" alt="" width="100%" /></p>
+        </div>
+    </div>
+</div>
 
 
 <div class="header_con">
@@ -46,7 +92,7 @@
         </div>
     </div> 
 
-
+<button class="popup01_open"><img src="./images/tyu/tyu_btn.png" width="100%"></button>
 
     <!-- キャラ部分 -->
 
@@ -408,10 +454,24 @@
 </section>
 
 
-
-</body>
-
 <script src="./js/chara_script.js"></script>
 <script src="./js/script.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+
+<script>
+  // チュートリアルスライダー
+new Splide("#tyu_slide",{
+  perPage: 1, // 表示するスライドの枚数
+  arrows: true, // 矢印ボタンを非表示
+ classes: {
+    pagination: "splide__pagination your-class-pagination",
+    page: "splide__pagination__page your-class-page",
+  },
+
+}).mount();
+</script>
+
+</body>
+
+
 </html>
