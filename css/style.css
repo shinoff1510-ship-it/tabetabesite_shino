@@ -53,6 +53,217 @@ main {
      filter: drop-shadow(0px 10px 0px rgba(198, 151, 106, 1));
 }
 
+/* チュートリアルポップアップ */
+
+/* チュートリアルボタン */
+ .popup01_open {
+  position: absolute;
+  right: 3%;
+  top: 40%;
+  z-index: 9000;
+  transition: all .3s ease ;
+ }
+ .popup01_open img{
+  width: 30px;
+  height: 30px ;
+ }
+
+.open_popup {
+    overflow: hidden;
+}
+
+ .popup01_open:hover {
+  scale: calc(1.05);
+ }
+ 
+.popup01_wrapper {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    z-index: 9999;
+    width: 100%;
+    height: 100dvh;
+    background-color: rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease ;
+    cursor: pointer;
+}
+ 
+.open_popup .popup01_wrapper {
+    opacity: 1;
+    visibility: visible;
+}
+ 
+.popup01 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    width: 600px;
+    max-width:90%;
+}
+ 
+.popup01_concent {
+    position: relative;
+    color: #fff;
+    background-color: #ffffff;
+    width: 90dvw;
+    /* height: calc(90dvw * 4 / 3); */
+    /* max-height: 520px; */
+    max-width: 400px;
+    align-items: center;
+    text-align: center;
+    line-height: 1.5;
+    margin: -10px auto 0 auto;
+    cursor:auto;
+}
+ 
+.popup01_close:hover {
+  scale: calc(1.05);
+}
+.popup01_close {
+    position: absolute;
+    background-color: #fd871a;
+    top: 25px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: all .3s ease ;
+}
+.popup01_close::before,
+.popup01_close::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    width: 100%;
+    height: 4px;
+    background-color: #fff;
+    content: "";
+}
+.popup01_close::before {
+    transform: translateX(-50%) translateY(-50%) rotate(45deg);
+}
+.popup01_close::after {
+    transform: translateX(-50%) translateY(-50%) rotate(-45deg);
+}
+/* ポップアップを閉じているとき */
+.popup01_wrapper {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+/* ポップアップを開いているとき */
+body.open_popup .popup01_wrapper {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#tyu_slide {
+
+  padding: 50px 0 0 0;
+}
+
+#tyu_slide .tyu_img {
+  width: 80%;
+}
+
+#tyu_slide h1 {
+  color: #e38349;
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+#tyu_slide p {
+  color: #502a06;
+  font-size: 14px;
+}
+
+.tyu_btn {
+  display: inline-block;
+  font-size: 20px;
+  background-color: #ffffff;
+  color: #e38349;
+  border: 3px solid #e38349;
+  padding: 2px 20px ;
+  margin: 10px 0 0 0;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all .3s ease ;
+}
+
+.tyu_btn:hover {
+  background-color: #e38349;
+  border: 3px solid #ffffff;
+  color: #ffffff;  
+}
+
+/* 矢印のクリック範囲など */
+#tyu_slide .tyu_button {
+  background-color:transparent; /* ボタンの背景を透明にする */
+  transition: .3s ease ;
+  height: 8dvw;
+  width: 4dvw;
+  max-width: 20px;
+  max-height: 40px;
+  opacity:1;
+}
+/* 矢印共通のスタイル */
+#tyu_slide .tyu_button::before {
+  background-color: #fd871a;
+  content: "";
+  height: 8dvw;
+  width: 4dvw;
+  max-width: 20px;
+  max-height: 40px;
+  transition: .3s ease ;
+}
+/* 前の矢印 */
+#tyu_slide .prev::before {
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+#tyu_slide .prev {left: 2%;}
+/* 次の矢印 */
+#tyu_slide .next::before {
+  clip-path: polygon(0 0, 0 100%, 100% 50%);
+}
+#tyu_slide .next {right: 2%;}
+
+/* 次のスライドが無い場合の矢印 */
+#tyu_slide .tyu_button:disabled::before {
+  background-color: #e3e0db;
+}
+
+
+/* ページネーションのスタイル */
+#tyu_slide .your-class-page {
+  background-color: #fd871a;
+  opacity: 1;
+  height: 10px;
+  transition: .3s all ease ;
+  width: 10px;
+}
+/* 現在表示されているページネーションのスタイル */
+#tyu_slide .your-class-page.is-active {
+  background-color: rgb(255, 255, 255);
+  border: 2px solid #fd871a;
+  opacity: 1;
+}
+/* ページネーションの位置 */
+#tyu_slide .your-class-pagination {
+  bottom: -15px;
+}
+/* ページネーション間の余白 */
+#tyu_slide .your-class-pagination li {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
 /* ヘッダー */
 header {
     padding-top: env(safe-area-inset-top);
