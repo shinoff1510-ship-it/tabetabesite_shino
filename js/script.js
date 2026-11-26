@@ -570,4 +570,84 @@ if (scrollBtn && bottomBtn) {
   observer.observe(bottomBtn);
 }
 
-// 画像保存禁止
+// =================================
+// ポップアップ設定
+// =================================
+
+const popupTestMode = false;
+// true  → 毎回自動表示（確認用）
+// false → 初回のみ自動表示（本番用）
+
+
+window.addEventListener('load', function() {
+
+    const body = document.querySelector('body');
+    const popupBg = document.querySelector('.popup01_wrapper');
+    const popupContent = document.querySelector('.popup01_concent');
+    const popupClose = document.querySelector('.popup01_close');
+    const popupOpen = document.querySelector('.popup01_open');
+        const tyu_btn = document.querySelector('.tyu_btn');
+
+    // ポップアップを開く
+    function openPopup() {
+        body.classList.add('open_popup');
+    }
+
+    // ポップアップを閉じる
+    function closePopup() {
+        body.classList.remove('open_popup');
+    }
+
+
+    // =================================
+    // 自動表示設定
+    // =================================
+
+    if (popupTestMode || !sessionStorage.getItem('popup01')) {
+
+        openPopup();
+
+        if (!popupTestMode) {
+            sessionStorage.setItem('popup01', 'on');
+        }
+    }
+
+
+    // =================================
+    // ボタンで開く
+    // =================================
+
+    if (popupOpen) {
+        popupOpen.addEventListener('click', function() {
+            openPopup();
+        });
+    }
+
+
+    // =================================
+    // 閉じる処理
+    // =================================
+
+    // 背景クリックで閉じる
+    popupBg.addEventListener('click', function() {
+        closePopup();
+    });
+
+    // 中身のクリックでは閉じない
+    popupContent.addEventListener('click', function(e) {
+        e.stopPropagation();
+    });
+
+    // ×ボタンで閉じる
+    popupClose.addEventListener('click', function(e) {
+        e.stopPropagation();
+        closePopup();
+    });
+
+    // STARTボタンで閉じる
+    tyu_btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        closePopup();
+    });
+
+});
