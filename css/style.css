@@ -59,13 +59,13 @@ main {
  .popup01_open {
   position: absolute;
   right: 3%;
-  top: 40%;
+  top: 5%;
   z-index: 9000;
   transition: all .3s ease ;
  }
  .popup01_open img{
-  width: 30px;
-  height: 30px ;
+  width: 40px;
+  height: 40px ;
  }
 
 .open_popup {
@@ -724,7 +724,7 @@ iframe {
 
 .slide_setumei {
   margin: 0 auto;
-  font-size: clamp(7px, 2.5vw, 13px);
+  font-size: clamp(8px, 2.5vw, 13px);
   text-align: left;
   line-height: 1.6em;
   display: inline-block;
@@ -1067,6 +1067,23 @@ position: absolute;
   background-color: #e38349;
   border: 3px solid #ffffff;
   color: #ffffff;
+}
+
+.tenpo {
+  display: grid;
+  grid-template-columns: repeat(2,3fr);
+  width: 80%;
+  margin: 0 auto;
+  text-align: center;
+  gap: 10px;
+}
+
+.tenpo li {
+  background-color: #e37208;
+  color: #ffffff;
+  padding: 8px 0 ;
+  font-size: clamp(15px, 2.5vw, 18px);
+  
 }
 
 /* トップボタン? */
